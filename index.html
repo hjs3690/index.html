@@ -3,167 +3,292 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>대화기기 서비스 접수</title>
+<title>서비스 접수 | 대화기기 DAIWHA</title>
+<meta name="description" content="대화기기 의약품 주입 펌프 서비스 접수">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef2f4; --surface:#ffffff; --ink:#14303d; --muted:#5b707b; --line:#cfdadf;
-  --brand:#14303d; --on-brand:#ffffff; --signal:#f2a900; --on-signal:#2b2000; --err:#b3261e; --ok:#1d7a4d;
-  color-scheme: light;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --ink:#0b1f2a; --muted:#4f6470; --teal:#00746e; --teal-dark:#005b56; --mint:#e3f2f0; --paper:#f7f9fa; --line:#dbe4e8;
+  --amber:#f2a900; --amber-bg:#fff6dd; --err:#b3261e; --ok:#1d7a4d; --white:#ffffff;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e1a20; --surface:#16262e; --ink:#e6eef1; --muted:#93a8b1; --line:#2b414c;
-    --brand:#e6eef1; --on-brand:#0e1a20; --signal:#f2b52e; --on-signal:#2b2000; --err:#ff8a80; --ok:#6fd3a0;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0e1a20; --surface:#16262e; --ink:#e6eef1; --muted:#93a8b1; --line:#2b414c;
-  --brand:#e6eef1; --on-brand:#0e1a20; --signal:#f2b52e; --on-signal:#2b2000; --err:#ff8a80; --ok:#6fd3a0;
-  color-scheme: dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;line-height:1.65;font-size:16px}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px;display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
-@media (max-width:820px){.wrap{grid-template-columns:1fr;gap:24px;padding-top:20px}}
-.intro{position:sticky;top:24px}
-@media (max-width:820px){.intro{position:static}}
-.bubble{background:var(--brand);color:var(--on-brand);border-radius:22px 22px 22px 4px;padding:22px 24px;font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.35;letter-spacing:-.02em;max-width:420px}
-.reply{margin:14px 0 0 auto;width:fit-content;max-width:300px;background:var(--signal);color:var(--on-signal);border-radius:22px 22px 4px 22px;padding:12px 18px;font-weight:500;font-size:15px}
-.facts{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.facts li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;font-size:15px}
-.facts span:first-child{color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
-h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
-fieldset{border:0;padding:0;margin:0 0 20px}
-legend,label.l{font-weight:500;font-size:15px;margin-bottom:6px;display:block;padding:0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:520px){.row{grid-template-columns:1fr}}
-input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px}
-textarea{min-height:110px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--signal);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M30 22c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14Z' fill='%2300746e' fill-opacity='.04'/%3E%3Cpath d='M90 82c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14Z' fill='%2300746e' fill-opacity='.04'/%3E%3Cpath d='M88 24v10M83 29h10' stroke='%2300746e' stroke-opacity='.06' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M28 88v10M23 93h10' stroke='%2300746e' stroke-opacity='.06' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-size:120px 120px;color:var(--ink);font-family:"Gothic A1","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:10}
+
+/* 사이트 상단 */
+.site-head{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.site-head .in{max-width:1200px;margin:0 auto;padding:0 28px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:.06em;text-decoration:none}
+.logo small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px}
+.gnb{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gnb a{text-decoration:none;font-weight:500;padding:10px 14px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.gnb a:hover{background:var(--paper)}
+.gnb a[aria-current="page"]{color:var(--teal);font-weight:700;box-shadow:inset 0 -3px 0 var(--teal);border-radius:0}
+
+/* 페이지 제목 영역 */
+.page-title{background-color:var(--mint);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='260' viewBox='0 0 1400 260' preserveAspectRatio='none'%3E%3Cpath d='M0 190H260l22-52 26 100 30-130 26 82h200l22-40 24 80 28-110 24 70h260l24-46 26 90 30-120 26 76H1400' fill='none' stroke='%2300746e' stroke-opacity='.10' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M0 226H1400' stroke='%2300746e' stroke-opacity='.08' stroke-width='2'/%3E%3Ccircle cx='1180' cy='60' r='150' fill='%2300746e' fill-opacity='.05'/%3E%3Ccircle cx='1180' cy='60' r='96' fill='%2300746e' fill-opacity='.05'/%3E%3Ccircle cx='90' cy='30' r='120' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:cover;background-position:center bottom;border-bottom:1px solid #cfe4e1}
+.page-title .in{max-width:1200px;margin:0 auto;padding:44px 28px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.crumb{font-size:14px;color:var(--muted);margin:0 0 10px}
+.page-title h1{margin:0 0 10px;font-size:clamp(30px,5vw,46px);line-height:1.2;font-weight:900;letter-spacing:-.04em}
+.page-title p{margin:0;max-width:520px;color:#2f4a57}
+.page-title svg{flex:none}
+@media (max-width:700px){.page-title svg{display:none}}
+
+/* 본문 */
+.layout{max-width:1200px;margin:0 auto;padding:48px 28px 72px;position:relative;display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start}
+@media (max-width:960px){.layout{grid-template-columns:1fr;gap:32px;padding-top:32px}}
+.side{position:sticky;top:92px}
+@media (max-width:960px){.side{position:static;order:2}.panel{order:1}}
+.side h2{font-size:21px;font-weight:900;margin:0 0 14px;letter-spacing:-.02em}
+.steps{list-style:none;margin:0 0 32px;padding:0;position:relative}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:14px;padding-bottom:20px;position:relative}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.steps b.n{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:15px}
+.steps strong{display:block;line-height:1.4}
+.steps span{color:var(--muted);font-size:15px;line-height:1.5}
+.contact{background:var(--ink);color:#fff;border-radius:16px;padding:24px}
+.contact h3{margin:0 0 6px;font-size:18px}
+.contact p{margin:0 0 14px;color:#c5d4db;font-size:15px;line-height:1.55}
+.contact a.tel{display:inline-flex;align-items:center;min-height:48px;background:#fff;color:var(--ink);font-weight:900;font-size:20px;padding:0 20px;border-radius:10px;text-decoration:none}
+.contact dl{margin:16px 0 0;font-size:14px;color:#c5d4db}
+.contact dt{float:left;clear:left;width:56px;color:#8fb0be}
+.contact dd{margin:0 0 4px 56px}
+
+/* 접수 폼 */
+.panel{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(11,31,42,.35)}
+.panel-top{padding:28px 32px;border-bottom:1px solid var(--line)}
+.panel-top h2{margin:0 0 4px;font-size:26px;font-weight:900;letter-spacing:-.03em}
+.panel-top p{margin:0;color:var(--muted);font-size:15px}
+.alert{display:flex;gap:12px;align-items:flex-start;background:var(--amber-bg);border:1px solid #f0d38a;border-radius:12px;padding:14px 16px;margin:22px 32px 0;font-size:15px;line-height:1.6}
+.alert svg{flex:none;margin-top:3px}
+form,.formbody{padding:18px 32px 32px}
+@media (max-width:560px){.panel-top,form,.formbody{padding-left:20px;padding-right:20px}.alert{margin-left:20px;margin-right:20px}}
+.group{padding:26px 0 8px;border-bottom:1px solid var(--line);margin:0}
+.group:last-of-type{border-bottom:0}
+.group>legend,.group-title{font-size:18px;font-weight:900;letter-spacing:-.02em;margin:0 0 14px;padding:0;display:flex;align-items:center;gap:10px;float:none;width:100%}
+.group>legend i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:14px}
+fieldset.group{border:0;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.field{margin-bottom:18px;min-width:0}
+.field>label,.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px}
+textarea{min-height:130px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:#b9c9d0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,116,110,.18);background:#fff}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.err{color:var(--err);font-size:13px;min-height:1.2em;margin-top:4px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.chip span{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
-.chip input:checked+span{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
-.hint{font-size:13px;color:var(--muted);margin-top:4px}
-.err{color:var(--err);font-size:13px;min-height:1em;margin-top:4px}
-.notice{border-left:4px solid var(--signal);background:var(--bg);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:0 0 20px}
-.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin-bottom:6px}
-.agree input{margin-top:5px;width:18px;height:18px;flex:none}
-button.go{width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:17px;padding:14px;border:0;border-radius:10px;background:var(--signal);color:var(--on-signal);cursor:pointer}
-button.go:active{transform:translateY(1px)}
-button.ghost{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 16px;cursor:pointer}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-size:15px;font-weight:500}
+.chip:hover span{border-color:#b9c9d0}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.chip input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.agree{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:12px;padding:16px;margin:22px 0 4px;font-size:14.5px;color:#2f4a57;line-height:1.6;cursor:pointer}
+.agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
+button.go{width:100%;margin-top:18px;min-height:58px;font:inherit;font-weight:900;font-size:19px;letter-spacing:-.01em;border:0;border-radius:12px;background:var(--teal);color:#fff;cursor:pointer}
+button.go:hover{background:var(--teal-dark)}
+button.go:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.ghost{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.ghost:hover{background:var(--ink);color:#fff}
+
+/* 접수증 */
 .ticket{display:none}
-.ticket.show{display:block;animation:pop .35s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ticket.show{animation:none}}
-.no{font-size:30px;font-weight:700;letter-spacing:.02em;margin:6px 0 2px;color:var(--ok)}
-dl{margin:18px 0 0;border-top:1px dashed var(--line)}
-dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
-dt{color:var(--muted);flex:none}
-dd{margin:0;text-align:right;word-break:break-all}
-.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.exportbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
-button.ghost:disabled{opacity:.5;cursor:default}
+.ticket.show{display:block}
+.receipt{padding:36px 32px 32px;position:relative;background:var(--white)}
+.receipt .done{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.receipt .done svg{flex:none}
+.receipt h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em}
+.receipt .sub{margin:0 0 24px;color:var(--muted);font-size:15px}
+.no-box{background:var(--mint);border-radius:14px;padding:20px 24px;margin-bottom:8px}
+.no-box small{display:block;color:var(--muted);font-size:14px}
+.no{font-size:clamp(26px,5vw,36px);font-weight:900;letter-spacing:.04em;color:var(--teal-dark);word-break:break-all}
+.perf{height:0;border-top:2px dashed var(--line);margin:24px -32px 0;position:relative}
+dl.rl{margin:0}
+dl.rl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media (max-width:520px){dl.rl div{grid-template-columns:100px 1fr;gap:10px}}
+dl.rl dt{color:var(--muted)}
+dl.rl dd{margin:0;word-break:break-all;white-space:pre-wrap}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.next{margin-top:22px;background:var(--paper);border-radius:12px;padding:16px;font-size:14.5px;color:#2f4a57}
+@media print{.site-head,.page-title,.side,.actions,.foot,.next,.skip{display:none!important}.layout{display:block;padding:0}.panel{border:0}}
+
+/* 하단 */
+.foot{background-color:var(--ink);background-image:radial-gradient(circle at 92% 0%,rgba(0,116,110,.35),transparent 46%);color:#c5d4db}
+.foot .in{max-width:1200px;margin:0 auto;padding:44px 28px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:14.5px;line-height:1.9}
+.foot strong{display:block;color:#fff;font-size:21px;font-weight:900;letter-spacing:.06em;margin-bottom:6px}
+.foot a{color:#c5d4db}
+@media (prefers-reduced-motion:no-preference){.ticket.show .receipt{animation:rise .4s ease-out}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <section class="intro" aria-label="안내">
-    <div class="bubble">펌프에 이상이 있나요?</div>
-    <div class="reply">기종과 증상을 알려 주시면 담당자가 확인해서 연락드려요.</div>
-    <ul class="facts">
-      <li><span>접수 후 연락</span><span>영업일 기준 1일 이내</span></li>
-      <li><span>대상 제품</span><span>의약품주입펌프</span></li>
-      <li><span>접수 방법</span><span>입고 · 택배 · 현장 점검</span></li>
-      <li><span>문의 전화</span><span>000-0000-0000</span></li>
-    </ul>
-  </section>
+<a class="skip" href="#main">본문 바로가기</a>
 
-  <section class="card" aria-label="서비스 접수">
-    <div id="formView">
+<header class="site-head">
+  <div class="in">
+    <a class="logo" href="#">DAIWHA<small>대화기기</small></a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="#">의약품 주입 펌프</a>
+      <a href="#">수술기</a>
+      <a href="#" aria-current="page">고객지원</a>
+      <a href="#">회사소개</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-title">
+  <div class="in">
+    <div>
+      <p class="crumb">고객지원 &gt; 서비스 접수</p>
       <h1>서비스 접수</h1>
-      <p class="sub">병원·기관 정보와 기기 정보를 입력하고 접수하기를 누르세요.</p>
-      <div class="notice">환자에게 사용 중인 펌프에 이상이 있으면 먼저 다른 펌프로 교체해 주세요. 급한 경우에는 접수 대신 전화로 문의해 주세요.</div>
-      <div class="row">
-        <fieldset><label class="l" for="org">의료기관명</label><input id="org" type="text" autocomplete="organization"><div class="err" id="e-org"></div></fieldset>
-        <fieldset><label class="l" for="dept">부서 · 설치 위치</label><input id="dept" type="text" placeholder="예: 중환자실, 신생아실"></fieldset>
+      <p>펌프에 이상이 있으면 기종과 증상을 남겨 주세요. 담당자가 확인하고 연락드려요.</p>
+    </div>
+    <svg viewBox="0 0 220 150" width="220" height="150" role="img" aria-label="수액 점적 챔버와 라인 그림" xmlns="http://www.w3.org/2000/svg">
+      <rect x="86" y="8" width="48" height="14" rx="5" fill="#0b1f2a"/>
+      <rect x="76" y="22" width="68" height="78" rx="16" fill="#fff" stroke="#0b1f2a" stroke-width="4"/>
+      <path d="M110 44C110 44 95 64 95 74a15 15 0 0 0 30 0C125 64 110 44 110 44Z" fill="#00746e"/>
+      <path d="M110 100V118C110 138 160 132 160 150" fill="none" stroke="#00746e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M54 50h12M54 68h12M54 86h12" stroke="#0b1f2a" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<main id="main" class="layout">
+  <aside class="side" aria-label="접수 안내">
+    <h2>접수 후 진행 순서</h2>
+    <ol class="steps">
+      <li><b class="n">1</b><div><strong>서비스 접수</strong><span>이 페이지에서 증상과 기기 정보를 남겨요.</span></div></li>
+      <li><b class="n">2</b><div><strong>담당자 확인</strong><span>접수 내용을 확인하고 연락드려요.</span></div></li>
+      <li><b class="n">3</b><div><strong>입고 또는 현장 점검</strong><span>기기를 보내 주시거나 방문 점검을 진행해요.</span></div></li>
+      <li><b class="n">4</b><div><strong>수리 후 반환</strong><span>점검 결과를 안내하고 수리한 기기를 돌려드려요.</span></div></li>
+    </ol>
+    <div class="contact">
+      <h3>급하게 문의하세요</h3>
+      <p>환자에게 사용 중인 펌프 문제는 접수보다 전화가 빨라요.</p>
+      <a class="tel" href="tel:025581711">02-558-1711</a>
+      <dl>
+        <dt>본사</dt><dd>서울시 강남구 역삼로 33길 3 대화빌딩</dd>
+        <dt>공장</dt><dd>강원도 원주시 문막읍 동화공단로 135</dd>
+      </dl>
+    </div>
+  </aside>
+
+  <section class="panel" aria-label="서비스 접수">
+    <div id="formView">
+      <div class="panel-top">
+        <h2>접수 정보 입력</h2>
+        <p>모든 항목은 정확히 입력해 주세요. 일련번호와 상세 내용은 비워 두어도 돼요.</p>
       </div>
-      <div class="row">
-        <fieldset><label class="l" for="name">담당자 이름</label><input id="name" type="text" autocomplete="name"><div class="err" id="e-name"></div></fieldset>
-        <fieldset><label class="l" for="tel">연락처</label><input id="tel" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"><div class="err" id="e-tel"></div></fieldset>
+      <div class="alert" role="note">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5M12 18v.01"/></svg>
+        <div>환자에게 사용 중인 펌프는 먼저 다른 펌프로 교체해 주세요. 급한 경우에는 접수 대신 전화(02-558-1711)로 문의해 주세요.</div>
       </div>
-      <div class="row">
-        <fieldset><label class="l" for="type">기종</label>
-          <select id="type"><option value="">선택하세요</option><option>DI-2000</option><option>DI-2000P</option><option>DI-2200</option><option>DI-4000</option><option>DS-3000 (시린지)</option><option>기타 · 모르겠어요</option></select>
-          <div class="err" id="e-type"></div></fieldset>
-        <fieldset><label class="l" for="model">일련번호</label><input id="model" type="text" placeholder="기기 뒷면 라벨 참고"><div class="hint">모르면 비워 두어도 돼요.</div></fieldset>
+
+      <div class="formbody">
+        <fieldset class="group">
+          <legend><i>1</i>의료기관 정보</legend>
+          <div class="grid2">
+            <div class="field"><label for="org">의료기관명</label><input id="org" type="text" autocomplete="organization"><div class="err" id="e-org"></div></div>
+            <div class="field"><label for="dept">부서 · 설치 위치<span class="opt">선택</span></label><input id="dept" type="text" placeholder="예: 중환자실, 신생아실"></div>
+            <div class="field"><label for="name">담당자 이름</label><input id="name" type="text" autocomplete="name"><div class="err" id="e-name"></div></div>
+            <div class="field"><label for="tel">연락처</label><input id="tel" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"><div class="err" id="e-tel"></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><i>2</i>기기 정보</legend>
+          <div class="grid2">
+            <div class="field"><label for="type">기종</label>
+              <select id="type"><option value="">선택하세요</option><option>DI-2000</option><option>DI-2000P</option><option>DI-2200</option><option>DI-4000</option><option>DS-3000 (시린지)</option><option>기타 · 모르겠어요</option></select>
+              <div class="err" id="e-type"></div></div>
+            <div class="field"><label for="model">일련번호<span class="opt">선택</span></label><input id="model" type="text" placeholder="기기 뒷면 라벨 참고"><div class="hint">모르면 비워 두어도 돼요.</div></div>
+          </div>
+          <div class="lbl">현재 기기 상태</div>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="use" value="사용 중지함" checked><span>사용 중지함</span></label>
+            <label class="chip"><input type="radio" name="use" value="사용 중 (예비 기기 없음)"><span>사용 중 (예비 기기 없음)</span></label>
+          </div>
+          <div class="lbl">보증 기간</div>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="war" value="보증 기간 내"><span>보증 기간 내</span></label>
+            <label class="chip"><input type="radio" name="war" value="보증 기간 지남"><span>보증 기간 지남</span></label>
+            <label class="chip"><input type="radio" name="war" value="확인 필요" checked><span>모르겠어요</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><i>3</i>증상</legend>
+          <div class="chips" id="sym">
+            <label class="chip"><input type="radio" name="sym" value="알람이 계속 울림"><span>알람이 계속 울림</span></label>
+            <label class="chip"><input type="radio" name="sym" value="전원 · 배터리 문제"><span>전원 · 배터리 문제</span></label>
+            <label class="chip"><input type="radio" name="sym" value="공기 감지 · 폐색 알람"><span>공기 감지 · 폐색 알람</span></label>
+            <label class="chip"><input type="radio" name="sym" value="유량 · 주입 오차"><span>유량 · 주입 오차</span></label>
+            <label class="chip"><input type="radio" name="sym" value="도어 · 센서 · 화면 이상"><span>도어 · 센서 · 화면 이상</span></label>
+            <label class="chip"><input type="radio" name="sym" value="파손 · 침수"><span>파손 · 침수</span></label>
+            <label class="chip"><input type="radio" name="sym" value="기타"><span>기타</span></label>
+          </div>
+          <div class="err" id="e-sym" style="margin-top:-10px;margin-bottom:12px"></div>
+          <div class="field"><label for="desc">자세한 증상<span class="opt">선택</span></label>
+            <textarea id="desc" placeholder="언제부터, 어떤 상황에서 발생하는지, 화면에 뜬 알람 문구가 있으면 함께 적어 주세요."></textarea>
+            <div class="hint">환자 이름 등 환자 개인정보는 적지 마세요.</div></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><i>4</i>서비스 방법</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="way" value="직접 입고" checked><span>직접 입고</span></label>
+            <label class="chip"><input type="radio" name="way" value="택배 접수"><span>택배 발송</span></label>
+            <label class="chip"><input type="radio" name="way" value="현장 점검 요청"><span>현장 점검 요청</span></label>
+          </div>
+        </fieldset>
+
+        <label class="agree" for="agree"><input id="agree" type="checkbox"><span>서비스 처리를 위해 담당자 이름과 연락처를 수집하는 데 동의합니다.</span></label>
+        <div class="err" id="e-agree" role="alert"></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="go" id="submit" type="button">접수하기</button>
       </div>
-      <fieldset><legend>증상</legend>
-        <div class="chips" id="sym">
-          <label class="chip"><input type="radio" name="sym" value="전원 · 배터리 문제"><span>전원 · 배터리 문제</span></label>
-          <label class="chip"><input type="radio" name="sym" value="알람이 계속 울림"><span>알람이 계속 울림</span></label>
-          <label class="chip"><input type="radio" name="sym" value="공기 감지 · 폐색 알람"><span>공기 감지 · 폐색 알람</span></label>
-          <label class="chip"><input type="radio" name="sym" value="유량 · 주입 오차"><span>유량 · 주입 오차</span></label>
-          <label class="chip"><input type="radio" name="sym" value="도어 · 센서 · 화면 이상"><span>도어 · 센서 · 화면 이상</span></label>
-          <label class="chip"><input type="radio" name="sym" value="파손 · 침수"><span>파손 · 침수</span></label>
-          <label class="chip"><input type="radio" name="sym" value="기타"><span>기타</span></label>
-        </div>
-        <div class="err" id="e-sym"></div>
-      </fieldset>
-      <fieldset><label class="l" for="desc">자세한 증상</label><textarea id="desc" placeholder="언제부터, 어떤 상황에서 발생하는지, 화면에 뜬 알람 문구가 있으면 함께 적어 주세요."></textarea><div class="hint">환자 이름 등 환자 개인정보는 적지 마세요.</div></fieldset>
-      <fieldset><legend>현재 기기 상태</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="use" value="사용 중지함" checked><span>사용 중지함</span></label>
-          <label class="chip"><input type="radio" name="use" value="사용 중 (예비 기기 없음)"><span>사용 중 (예비 기기 없음)</span></label>
-        </div>
-      </fieldset>
-      <fieldset><legend>보증 기간</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="war" value="보증 기간 내"><span>보증 기간 내</span></label>
-          <label class="chip"><input type="radio" name="war" value="보증 기간 지남"><span>보증 기간 지남</span></label>
-          <label class="chip"><input type="radio" name="war" value="확인 필요" checked><span>모르겠어요</span></label>
-        </div>
-      </fieldset>
-      <fieldset><legend>서비스 방법</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="way" value="직접 입고" checked><span>직접 입고</span></label>
-          <label class="chip"><input type="radio" name="way" value="현장 점검 요청"><span>현장 점검 요청</span></label>
-          <label class="chip"><input type="radio" name="way" value="택배 접수"><span>택배 발송</span></label>
-        </div>
-      </fieldset>
-      <label class="agree"><input type="checkbox" id="agree"><span>서비스 처리를 위해 이름과 연락처를 수집하는 데 동의합니다.</span></label>
-      <div class="err" id="e-agree"></div>
-      <div style="position:absolute;left:-9999px" aria-hidden="true"><input id="hp" type="text" tabindex="-1" autocomplete="off"></div>
-      <button class="go" id="submit" type="button">접수하기</button>
     </div>
 
     <div class="ticket" id="ticket" aria-live="polite">
-      <h1>접수가 완료되었어요</h1>
-      <p class="sub">아래 접수번호를 보관해 주세요. 문의하실 때 필요해요.</p>
-      <div class="no" id="t-no"></div>
-      <dl id="t-list"></dl>
-      <div class="actions">
-        <button class="ghost" id="again" type="button">새로 접수하기</button>
-        <button class="ghost" id="print" type="button">접수증 인쇄</button>
-        <button class="ghost" id="sms" type="button">접수번호 문자로 저장</button>
+      <div class="receipt">
+        <div class="done">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1d7a4d"/><path d="m11 21 6 6 12-13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2>접수가 완료되었어요</h2>
+        </div>
+        <p class="sub">아래 접수번호를 보관해 주세요. 문의하실 때 필요해요.</p>
+        <div class="no-box"><small>접수번호</small><div class="no" id="t-no"></div></div>
+        <div class="perf"></div>
+        <dl class="rl" id="t-list"></dl>
+        <div class="next">담당자가 내용을 확인하고 입력하신 연락처로 연락드려요. 급한 경우에는 02-558-1711로 전화해 주세요.</div>
+        <div class="actions">
+          <button class="ghost" id="print" type="button">접수증 인쇄</button>
+          <button class="ghost" id="sms" type="button">접수번호 문자로 저장</button>
+          <button class="ghost" id="again" type="button">새로 접수하기</button>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
+<footer class="foot">
+  <div class="in">
+    <div><strong>DAIWHA</strong>대화기기(주) &middot; 대표자명 윤대영<br>본사 서울시 강남구 역삼로 33길 3 대화빌딩 &middot; T. 02-558-1711 &middot; F. 02-554-0317<br>공장 강원도 원주시 문막읍 동화공단로 135 &middot; T. 033-743-9383 &middot; F. 033-742-9387</div>
+    <div><a href="http://pf.kakao.com/_YyDaK">카카오톡 채널</a><br><a href="https://www.youtube.com/channel/UCHT5gqi-2QVhN90r4TUyErA/featured">유튜브</a><br><a href="https://www.instagram.com/daiwha_official/?hl=ko">인스타그램</a><br><a href="admin.html">관리자</a><br>Copyright &copy; Daiwha Corp., Ltd.</div>
+  </div>
+</footer>
+
 <script>
 (function(){
   // 배포 후 Apps Script 웹 앱 주소를 아래 따옴표 안에 붙여 넣으세요 (README 3단계)
-  var ENDPOINT="https://script.google.com/macros/s/AKfycbzjkWtEJPQPfgur-gnEp3okUvLoW9xhsiT_AtGpe5Bdi2Zy68G-fcCh1wvSCElUOwhF/exec";
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbybbfB78HxaW4ZuYlSIDRmmt6g7Rhkda_IoIzFFM9ZyQ3M_AHSNRPuOO3dequPl7YkT/exec";
   function pad(n){return String(n).padStart(2,"0")}
   function kstNow(){return new Date(Date.now()+9*3600*1000)}
   function nowStamp(){return kstNow().toISOString().slice(0,19).replace("T"," ")}

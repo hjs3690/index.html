@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>서비스 접수 현황</title>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f9fa; --surface:#ffffff; --ink:#0b1f2a; --muted:#566b77; --line:#dbe4e8; --grid:#e6edf0;
+  --brand:#0b1f2a; --series:#00746e; --series-soft:rgba(0,116,110,.12); --warn-bg:#fff6dd; --warn-line:#f0d38a; --err:#b3261e; --amber:#f2a900;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gothic A1","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.6;font-size:15px}
+header{background:var(--brand);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+header strong{font-size:18px}
+#hbtns{display:none;align-items:center;gap:6px;flex-wrap:wrap}
+a.nav{color:#c5d4db;text-decoration:none;padding:9px 14px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+a.nav.on{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #fff;border-radius:0}
+a.nav:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+button.ghost{background:transparent;color:#fff;border:1px solid #4a6577;border-radius:8px;padding:9px 14px;min-height:44px}
+button.pri{background:var(--series);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px}
+button.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 56px}
+#login{max-width:380px;margin:60px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+#login h1{font-size:20px;margin:0 0 6px}
+#login p{margin:0 0 16px;color:var(--muted);font-size:14px}
+#login input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;margin-bottom:10px;background:var(--bg);color:var(--ink)}
+.msg{min-height:1.4em;font-size:14px;color:var(--err)}
+#app{display:none}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.03em}
+.top .sub{color:var(--muted);font-size:14px;margin-left:10px;font-weight:400}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tile .k{color:var(--muted);font-size:14px}
+.tile .v{font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin-top:2px}
+.tile .d{color:var(--muted);font-size:13px}
+.tile.alert{background:var(--warn-bg);border-color:var(--warn-line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;margin-bottom:18px}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h2{margin:0;font-size:17px;font-weight:900;letter-spacing:-.02em}
+.card .cap{color:var(--muted);font-size:13px;margin:2px 0 14px}
+/* 가로 막대 */
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:6px 12px;align-items:center}
+.hb .lab{font-size:14px;overflow-wrap:anywhere}
+.hb .trk{display:flex;align-items:center;gap:8px;min-height:30px}
+.hb .bar{height:20px;background:var(--series);border-radius:0 4px 4px 0;min-width:2px}
+.hb .val{font-size:14px;font-weight:700;white-space:nowrap}
+.hb .row{display:contents}
+.hb .row:hover .bar{filter:brightness(1.15)}
+.empty{color:var(--muted);padding:12px 0}
+/* 세로 막대(일별) */
+.col{width:100%;height:auto;display:block;overflow:visible}
+.col text{font-family:inherit;fill:var(--muted);font-size:12px}
+.col .grid line{stroke:var(--grid);stroke-width:1}
+.col rect.b{fill:var(--series)}
+.col rect.hit{fill:transparent}
+.col g.c:hover rect.b{filter:brightness(1.15)}
+.col .v{fill:var(--ink);font-weight:700}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;display:none;z-index:9;white-space:nowrap}
+/* 표 */
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--muted);font-size:13px;min-height:32px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg);white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--series-soft);color:#00514d;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.warn{background:#fde9b8;color:#6a4500}
+@media print{header,.top button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <strong>대화기기 서비스 접수 관리</strong>
+  <div id="hbtns"><a class="nav" href="admin.html">접수 목록</a><a class="nav on" href="status.html">현황</a><button class="ghost" id="logout" type="button">로그아웃</button></div>
+</header>
+<main>
+  <section id="login" aria-label="관리자 로그인">
+    <h1>관리자 로그인</h1>
+    <p>접수 현황은 관리자만 볼 수 있어요.</p>
+    <label for="pw" style="display:block;font-weight:700;margin-bottom:4px">비밀번호</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button class="pri" id="go" type="button" style="width:100%">로그인</button>
+    <div class="msg" id="lmsg" role="alert"></div>
+  </section>
+
+  <section id="app" aria-label="접수 현황">
+    <div class="top">
+      <h1>접수 현황<span class="sub" id="asof"></span></h1>
+      <div><button class="sec" id="refresh" type="button">새로고침</button></div>
+    </div>
+    <div class="msg" id="amsg" role="status"></div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="grid">
+      <div class="card wide">
+        <h2>최근 14일 일별 접수</h2>
+        <div class="cap" id="trend-cap"></div>
+        <div id="trend"></div>
+        <details><summary>표로 보기</summary><div class="wrap" id="trend-t"></div></details>
+      </div>
+      <div class="card">
+        <h2>처리 상태별</h2>
+        <div class="cap">현재 처리 상태 기준 건수</div>
+        <div id="by-status"></div>
+        <details><summary>표로 보기</summary><div class="wrap" id="by-status-t"></div></details>
+      </div>
+      <div class="card">
+        <h2>기종별</h2>
+        <div class="cap">접수가 많은 기종 순</div>
+        <div id="by-type"></div>
+        <details><summary>표로 보기</summary><div class="wrap" id="by-type-t"></div></details>
+      </div>
+      <div class="card">
+        <h2>증상별</h2>
+        <div class="cap">접수가 많은 증상 순</div>
+        <div id="by-sym"></div>
+        <details><summary>표로 보기</summary><div class="wrap" id="by-sym-t"></div></details>
+      </div>
+      <div class="card">
+        <h2>서비스 방법별</h2>
+        <div class="cap">직접 입고, 택배, 현장 점검</div>
+        <div id="by-way"></div>
+        <details><summary>표로 보기</summary><div class="wrap" id="by-way-t"></div></details>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <h2>먼저 확인할 접수</h2>
+      <div class="cap">기기를 쓰는 중인데 예비 기기가 없고, 아직 완료·반환되지 않은 접수예요.</div>
+      <div class="wrap"><table><thead><tr><th>접수번호</th><th>접수일시</th><th>의료기관</th><th>담당자</th><th>기종</th><th>증상</th><th>처리 상태</th></tr></thead><tbody id="urgent"></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2>최근 접수 10건</h2>
+      <div class="cap">전체 목록과 처리 상태 변경은 접수 목록 화면에서 해요.</div>
+      <div class="wrap"><table><thead><tr><th>접수번호</th><th>접수일시</th><th>의료기관</th><th>기종</th><th>증상</th><th>서비스 방법</th><th>처리 상태</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<div id="tip" role="presentation"></div>
+
+<script>
+(function(){
+  // 접수 페이지·관리자 페이지와 같은 Apps Script 웹 앱 주소를 넣으세요 (README 참고)
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbybbfB78HxaW4ZuYlSIDRmmt6g7Rhkda_IoIzFFM9ZyQ3M_AHSNRPuOO3dequPl7YkT/exec";
+
+  var $=function(id){return document.getElementById(id)};
+  var token=""; try{ token=sessionStorage.getItem("dh-admin-token")||""; }catch(e){}
+  var rows=[], statuses=[];
+
+  function call(body){
+    if(ENDPOINT.indexOf("https://script.google.com/")!==0) return Promise.reject(new Error("접수 주소(ENDPOINT)가 아직 설정되지 않았어요."));
+    return fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()});
+  }
+  function setToken(t){ token=t; try{ if(t) sessionStorage.setItem("dh-admin-token",t); else sessionStorage.removeItem("dh-admin-token"); }catch(e){} }
+  function show(on){ $("login").style.display=on?"none":"block"; $("app").style.display=on?"block":"none"; $("hbtns").style.display=on?"flex":"none"; }
+
+  function login(){
+    var m=$("lmsg"); m.textContent=""; $("go").disabled=true;
+    call({action:"login",password:$("pw").value}).then(function(d){
+      if(!d.ok){ m.textContent=d.error||"로그인하지 못했어요."; return; }
+      $("pw").value=""; setToken(d.token); statuses=d.statuses||[]; show(true); load();
+    }).catch(function(e){ m.textContent=e.message||"연결하지 못했어요."; }).then(function(){ $("go").disabled=false; });
+  }
+
+  function load(){
+    var a=$("amsg"); a.textContent="불러오는 중...";
+    call({action:"list",token:token}).then(function(d){
+      if(d.auth===false){ setToken(""); show(false); $("lmsg").textContent="로그인이 만료됐어요. 다시 로그인해 주세요."; return; }
+      if(!d.ok){ a.textContent=d.error||"불러오지 못했어요."; return; }
+      rows=d.rows; if(d.statuses) statuses=d.statuses; a.textContent=""; render();
+    }).catch(function(e){ a.textContent=e.message||"불러오지 못했어요."; });
+  }
+
+  /* ---------- 집계 ---------- */
+  function kstDay(offset){ return new Date(Date.now()+9*3600000-offset*86400000).toISOString().slice(0,10); }
+  function countBy(idx,order){
+    var m={}; rows.forEach(function(r){ var k=r[idx]||"미입력"; m[k]=(m[k]||0)+1; });
+    var list=Object.keys(m).map(function(k){return {k:k,n:m[k]}});
+    if(order){ var o={}; order.forEach(function(s,i){o[s]=i}); list.sort(function(a,b){return (o[a.k]==null?99:o[a.k])-(o[b.k]==null?99:o[b.k])}); }
+    else list.sort(function(a,b){return b.n-a.n});
+    return list;
+  }
+
+  /* ---------- 그리기 ---------- */
+  var tip=$("tip");
+  function showTip(e,t){ tip.textContent=t; tip.style.display="block"; tip.style.left=(e.clientX+12)+"px"; tip.style.top=(e.clientY+12)+"px"; }
+  function hideTip(){ tip.style.display="none"; }
+  function hover(el,t){ el.addEventListener("mousemove",function(e){showTip(e,t)}); el.addEventListener("mouseleave",hideTip); el.addEventListener("focus",function(){var b=el.getBoundingClientRect();showTip({clientX:b.left,clientY:b.bottom},t)}); el.addEventListener("blur",hideTip); }
+  function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  function hbars(id,list,unit){
+    var box=$(id); box.textContent="";
+    if(!list.length){ box.appendChild(el("div","empty","아직 접수가 없어요.")); return; }
+    var max=Math.max.apply(null,list.map(function(x){return x.n}))||1;
+    var g=el("div","hb");
+    list.forEach(function(x){
+      var row=el("div","row"); row.appendChild(el("div","lab",x.k));
+      var t=el("div","trk"), b=el("div","bar"); b.style.width="calc("+(x.n/max*100)+"% - 44px)"; b.style.minWidth="2px";
+      t.appendChild(b); t.appendChild(el("span","val",x.n+(unit||"건")));
+      row.appendChild(t); g.appendChild(row); hover(row,x.k+": "+x.n+(unit||"건"));
+    });
+    box.appendChild(g);
+  }
+  function table(id,head,list){
+    var box=$(id); box.textContent=""; var t=el("table"), th=el("thead"), tr=el("tr");
+    head.forEach(function(h){ tr.appendChild(el("th",null,h)); }); th.appendChild(tr); t.appendChild(th);
+    var tb=el("tbody");
+    list.forEach(function(r){ var tr2=el("tr"); r.forEach(function(c,i){ tr2.appendChild(el("td",i===r.length-1?"n":null,String(c))); }); tb.appendChild(tr2); });
+    t.appendChild(tb); box.appendChild(t);
+  }
+
+  function columns(id,days){
+    var box=$(id); box.textContent="";
+    var W=760,H=240,L=34,R=8,T=18,B=34, pw=W-L-R, ph=H-T-B;
+    var max=Math.max(4,Math.max.apply(null,days.map(function(d){return d.n})));
+    var step=max<=8?2:Math.ceil(max/4/5)*5; max=Math.ceil(max/step)*step;
+    var NS="http://www.w3.org/2000/svg";
+    function s(tag,attrs){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
+    var svg=s("svg",{viewBox:"0 0 "+W+" "+H,"class":"col",role:"img","aria-label":"최근 14일 일별 접수 건수 막대 그래프"});
+    var gg=s("g",{"class":"grid"});
+    for(var v=0;v<=max;v+=step){
+      var y=T+ph-(v/max)*ph;
+      gg.appendChild(s("line",{x1:L,x2:W-R,y1:y,y2:y}));
+      var tx=s("text",{x:L-8,y:y+4,"text-anchor":"end"}); tx.textContent=v; svg.appendChild(tx);
+    }
+    svg.insertBefore(gg,svg.firstChild);
+    var slot=pw/days.length, bw=Math.min(24,slot-8);
+    days.forEach(function(d,i){
+      var cx=L+slot*i+slot/2, h=(d.n/max)*ph, y=T+ph-h;
+      var g=s("g",{"class":"c",tabindex:"0","aria-label":d.day+" "+d.n+"건"});
+      if(d.n>0){
+        var r=Math.min(4,h);
+        g.appendChild(s("path",{"class":"b",fill:"var(--series)",d:"M"+(cx-bw/2)+" "+(T+ph)+"V"+(y+r)+"a"+r+" "+r+" 0 0 1 "+r+" -"+r+"h"+(bw-2*r)+"a"+r+" "+r+" 0 0 1 "+r+" "+r+"V"+(T+ph)+"Z"}));
+        var vt=s("text",{x:cx,y:y-6,"text-anchor":"middle","class":"v"}); vt.textContent=d.n; g.appendChild(vt);
+      }
+      g.appendChild(s("rect",{"class":"hit",x:cx-slot/2,y:T,width:slot,height:ph}));
+      var lb=s("text",{x:cx,y:H-12,"text-anchor":"middle"}); lb.textContent=d.day.slice(5).replace("-","/"); g.appendChild(lb);
+      hover(g,d.day+": "+d.n+"건"); svg.appendChild(g);
+    });
+    svg.appendChild(s("line",{x1:L,x2:W-R,y1:T+ph,y2:T+ph,stroke:"var(--line)","stroke-width":1}));
+    box.appendChild(svg);
+  }
+
+  function trow(tb,r,cols){
+    var tr=el("tr");
+    cols.forEach(function(c){
+      var td=el("td");
+      if(c==="st"){ var p=el("span","pill"+((r[13]==="접수"||r[13]==="확인 완료")?" warn":""),r[13]||""); td.appendChild(p); }
+      else td.textContent=(c===2&&r[3])?r[2]+" ("+r[3]+")":r[c];
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  }
+
+  function render(){
+    var today=kstDay(0), total=rows.length;
+    var todayN=rows.filter(function(r){return String(r[1]).slice(0,10)===today}).length;
+    var open=rows.filter(function(r){return r[13]!=="완료"&&r[13]!=="반환"}).length;
+    var waiting=rows.filter(function(r){return r[13]==="접수"}).length;
+    var urgent=rows.filter(function(r){return r[10]&&r[10].indexOf("예비 기기 없음")>=0&&r[13]!=="완료"&&r[13]!=="반환"});
+    $("asof").textContent="기준 "+new Date().toLocaleString("ko-KR");
+
+    var tiles=$("tiles"); tiles.textContent="";
+    [["전체 접수",total,"누적 건수",""],["오늘 접수",todayN,today,""],["처리 중",open,"완료·반환 전",""],["확인 대기",waiting,"아직 '접수' 상태",waiting?"alert":""],["먼저 확인할 접수",urgent.length,"예비 기기 없음",urgent.length?"alert":""]].forEach(function(t){
+      var d=el("div","tile "+t[3]); d.appendChild(el("div","k",t[0])); d.appendChild(el("div","v",String(t[1]))); d.appendChild(el("div","d",t[2])); tiles.appendChild(d);
+    });
+
+    var days=[]; for(var i=13;i>=0;i--){ var dd=kstDay(i); days.push({day:dd,n:rows.filter(function(r){return String(r[1]).slice(0,10)===dd}).length}); }
+    var sum14=days.reduce(function(a,d){return a+d.n},0);
+    $("trend-cap").textContent="최근 14일 합계 "+sum14+"건";
+    columns("trend",days); table("trend-t",["날짜","접수 건수"],days.map(function(d){return [d.day,d.n]}));
+
+    var bs=countBy(13,statuses); hbars("by-status",bs); table("by-status-t",["처리 상태","건수"],bs.map(function(x){return [x.k,x.n]}));
+    var bt=countBy(6); hbars("by-type",bt); table("by-type-t",["기종","건수"],bt.map(function(x){return [x.k,x.n]}));
+    var by=countBy(8); hbars("by-sym",by); table("by-sym-t",["증상","건수"],by.map(function(x){return [x.k,x.n]}));
+    var bw=countBy(12); hbars("by-way",bw); table("by-way-t",["서비스 방법","건수"],bw.map(function(x){return [x.k,x.n]}));
+
+    var u=$("urgent"); u.textContent="";
+    if(!urgent.length){ var tr=el("tr"), td=el("td","empty","해당하는 접수가 없어요."); td.colSpan=7; tr.appendChild(td); u.appendChild(tr); }
+    urgent.forEach(function(r){ trow(u,r,[0,1,2,4,6,8,"st"]); });
+
+    var rc=$("recent"); rc.textContent="";
+    if(!rows.length){ var tr2=el("tr"), td2=el("td","empty","접수 내역이 없어요."); td2.colSpan=7; tr2.appendChild(td2); rc.appendChild(tr2); }
+    rows.slice(0,10).forEach(function(r){ trow(rc,r,[0,1,2,6,8,12,"st"]); });
+  }
+
+  $("go").addEventListener("click",login);
+  $("pw").addEventListener("keydown",function(e){ if(e.key==="Enter") login(); });
+  $("refresh").addEventListener("click",load);
+  $("logout").addEventListener("click",function(){ call({action:"logout",token:token}).catch(function(){}); setToken(""); rows=[]; show(false); });
+  if(token){ show(true); load(); } else show(false);
+
+  // 화면 확인용: ?demo=1 이면 가짜 데이터로 그려 봅니다. (주소가 설정되지 않은 경우에만)
+  if(!ENDPOINT && /[?&]demo=1/.test(location.search)){
+    statuses=["접수","확인 완료","입고·점검 중","수리 중","완료","반환"];
+    var types=["DI-2000P","DI-2000P","DI-2200","DI-4000","DS-3000 (시린지)","DI-2000"], syms=["알람이 계속 울림","전원 · 배터리 문제","공기 감지 · 폐색 알람","유량 · 주입 오차","도어 · 센서 · 화면 이상","파손 · 침수"], ways=["직접 입고","택배 접수","현장 점검 요청"];
+    for(var i=0;i<46;i++){ var dayN=Math.floor((i*i*7)%15), day=kstDay(dayN);
+      rows.push(["DH-"+day.slice(2).replace(/-/g,"")+"-"+("A"+i).padEnd(4,"X"),day+" "+("0"+(8+i%10)).slice(-2)+":15:00","병원 "+(i%7+1),"중환자실","담당자"+i,"010-0000-0000",types[i%types.length],"SN"+i,syms[(i*3)%syms.length],"","사용 중지함".replace(/^/,i%9===0?"사용 중 (예비 기기 없음)":""),"확인 필요",ways[i%3],statuses[(i*5)%statuses.length]]); }
+    rows.forEach(function(r){ if(r[10]==="") r[10]="사용 중지함"; if(r[10].indexOf("사용 중 (예비 기기 없음)")===0) r[10]="사용 중 (예비 기기 없음)"; });
+    rows.sort(function(a,b){return a[1]<b[1]?1:-1});
+    show(true); $("hbtns").style.display="flex"; render();
+  }
+})();
+</script>
+</body>
+</html>
