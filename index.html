@@ -121,6 +121,29 @@ dl.rl dd{margin:0;word-break:break-all;white-space:pre-wrap}
 .next{margin-top:22px;background:var(--paper);border-radius:12px;padding:16px;font-size:14.5px;color:#2f4a57}
 @media print{.site-head,.page-title,.side,.actions,.foot,.next,.skip{display:none!important}.layout{display:block;padding:0}.panel{border:0}}
 
+
+/* 관리자 버튼 · 로그인 창 */
+.adm-btn{display:inline-flex;align-items:center;gap:7px;margin-left:10px;min-height:44px;padding:0 16px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:999px;cursor:pointer}
+.adm-btn:hover{background:var(--ink);color:#fff}
+.adm-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+dialog.adm{border:0;border-radius:18px;padding:0;width:min(400px,calc(100vw - 32px));box-shadow:0 30px 70px -20px rgba(11,31,42,.55);color:var(--ink)}
+dialog.adm::backdrop{background:rgba(11,31,42,.55)}
+.adm form{padding:28px}
+.adm h2{margin:0 0 4px;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.adm p{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.adm label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.adm input[type=password]{width:100%;font:inherit;font-size:16px;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.adm input[type=password]:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,116,110,.18);background:#fff}
+.adm .row{display:flex;gap:10px;margin-top:16px}
+.adm .row button{flex:1;min-height:50px;font:inherit;font-weight:900;font-size:16px;border-radius:10px;cursor:pointer}
+.adm .ok{background:var(--teal);color:#fff;border:0}
+.adm .ok:hover{background:var(--teal-dark)}
+.adm .ok:disabled{opacity:.6;cursor:default}
+.adm .no{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.adm .msg{min-height:1.4em;margin-top:10px;font-size:14px;color:var(--err);font-weight:500}
+@media (max-width:700px){.adm-btn{margin-left:0}}
+@media print{.adm-btn{display:none!important}}
+
 /* 하단 */
 .foot{background-color:var(--ink);background-image:radial-gradient(circle at 92% 0%,rgba(0,116,110,.35),transparent 46%);color:#c5d4db}
 .foot .in{max-width:1200px;margin:0 auto;padding:44px 28px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:14.5px;line-height:1.9}
@@ -128,6 +151,10 @@ dl.rl dd{margin:0;word-break:break-all;white-space:pre-wrap}
 .foot a{color:#c5d4db}
 @media (prefers-reduced-motion:no-preference){.ticket.show .receipt{animation:rise .4s ease-out}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 </style>
+<script>
+// 배포 후 Apps Script 웹 앱 주소를 아래 따옴표 안에 붙여 넣으세요 (README 3단계). 접수와 관리자 로그인이 이 주소를 함께 씁니다.
+window.DH_ENDPOINT="https://script.google.com/macros/s/AKfycbybbfB78HxaW4ZuYlSIDRmmt6g7Rhkda_IoIzFFM9ZyQ3M_AHSNRPuOO3dequPl7YkT/exec";
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -140,6 +167,10 @@ dl.rl dd{margin:0;word-break:break-all;white-space:pre-wrap}
       <a href="#">수술기</a>
       <a href="#" aria-current="page">고객지원</a>
       <a href="#">회사소개</a>
+      <button type="button" class="adm-btn" id="adminOpen" aria-haspopup="dialog">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        관리자
+      </button>
     </nav>
   </div>
 </header>
@@ -281,14 +312,62 @@ dl.rl dd{margin:0;word-break:break-all;white-space:pre-wrap}
 <footer class="foot">
   <div class="in">
     <div><strong>DAIWHA</strong>대화기기(주) &middot; 대표자명 윤대영<br>본사 서울시 강남구 역삼로 33길 3 대화빌딩 &middot; T. 02-558-1711 &middot; F. 02-554-0317<br>공장 강원도 원주시 문막읍 동화공단로 135 &middot; T. 033-743-9383 &middot; F. 033-742-9387</div>
-    <div><a href="http://pf.kakao.com/_YyDaK">카카오톡 채널</a><br><a href="https://www.youtube.com/channel/UCHT5gqi-2QVhN90r4TUyErA/featured">유튜브</a><br><a href="https://www.instagram.com/daiwha_official/?hl=ko">인스타그램</a><br><a href="admin.html">관리자</a><br>Copyright &copy; Daiwha Corp., Ltd.</div>
+    <div><a href="http://pf.kakao.com/_YyDaK">카카오톡 채널</a><br><a href="https://www.youtube.com/channel/UCHT5gqi-2QVhN90r4TUyErA/featured">유튜브</a><br><a href="https://www.instagram.com/daiwha_official/?hl=ko">인스타그램</a><br><a href="#" id="adminOpen2">관리자 로그인</a><br>Copyright &copy; Daiwha Corp., Ltd.</div>
   </div>
 </footer>
 
+<dialog class="adm" id="adminDlg" aria-labelledby="adminTitle">
+  <form method="dialog" id="adminForm" onsubmit="return false">
+    <h2 id="adminTitle">관리자 로그인</h2>
+    <p>접수 목록과 현황은 관리자만 볼 수 있어요.</p>
+    <label for="adminPw">비밀번호</label>
+    <input id="adminPw" type="password" autocomplete="current-password">
+    <div class="msg" id="adminMsg" role="alert"></div>
+    <div class="row">
+      <button type="button" class="no" id="adminCancel">취소</button>
+      <button type="submit" class="ok" id="adminGo">로그인</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 (function(){
-  // 배포 후 Apps Script 웹 앱 주소를 아래 따옴표 안에 붙여 넣으세요 (README 3단계)
-  var ENDPOINT="https://script.google.com/macros/s/AKfycbybbfB78HxaW4ZuYlSIDRmmt6g7Rhkda_IoIzFFM9ZyQ3M_AHSNRPuOO3dequPl7YkT/exec";
+  var ADMIN_ENDPOINT=window.DH_ENDPOINT||"";
+  var dlg=document.getElementById("adminDlg"), pw=document.getElementById("adminPw"), msg=document.getElementById("adminMsg"), go=document.getElementById("adminGo");
+  function hasToken(){ try{ return !!sessionStorage.getItem("dh-admin-token"); }catch(e){ return false; } }
+  function open(e){
+    if(e) e.preventDefault();
+    if(hasToken()){ location.href="admin.html"; return; }   // 이미 로그인한 상태면 바로 이동 (만료되면 관리자 화면에서 다시 로그인)
+    msg.textContent=""; pw.value="";
+    if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+    pw.focus();
+  }
+  function close(){ if(typeof dlg.close==="function") dlg.close(); else dlg.removeAttribute("open"); }
+  function login(){
+    if(ADMIN_ENDPOINT.indexOf("https://script.google.com/")!==0){ msg.textContent="접수 주소가 아직 설정되지 않았어요."; return; }
+    if(!pw.value){ msg.textContent="비밀번호를 입력해 주세요."; pw.focus(); return; }
+    go.disabled=true; msg.textContent="";
+    fetch(ADMIN_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"login",password:pw.value})})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        if(!d.ok){ msg.textContent=d.error||"로그인하지 못했어요."; pw.select(); return; }
+        try{ sessionStorage.setItem("dh-admin-token",d.token); }catch(e){}
+        pw.value=""; location.href="admin.html";
+      })
+      .catch(function(){ msg.textContent="연결하지 못했어요. 잠시 후 다시 시도해 주세요."; })
+      .then(function(){ go.disabled=false; });
+  }
+  document.getElementById("adminOpen").addEventListener("click",open);
+  document.getElementById("adminOpen2").addEventListener("click",open);
+  document.getElementById("adminCancel").addEventListener("click",close);
+  document.getElementById("adminForm").addEventListener("submit",function(e){ e.preventDefault(); login(); });
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) close(); });
+})();
+</script>
+
+<script>
+(function(){
+  var ENDPOINT=window.DH_ENDPOINT||"";
   function pad(n){return String(n).padStart(2,"0")}
   function kstNow(){return new Date(Date.now()+9*3600*1000)}
   function nowStamp(){return kstNow().toISOString().slice(0,19).replace("T"," ")}
