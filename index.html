@@ -348,13 +348,14 @@ window.DH_ENDPOINT="https://script.google.com/macros/s/AKfycbzo3fcKtzSjhdb7jM1g3
     if(!pw.value){ msg.textContent="비밀번호를 입력해 주세요."; pw.focus(); return; }
     go.disabled=true; msg.textContent="";
     fetch(ADMIN_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"login",password:pw.value})})
-      .then(function(r){return r.json()})
-      .then(function(d){
+      .then(function(r){return r.text()})
+      .then(function(t){
+        var d; try{ d=JSON.parse(t); }catch(e){ throw new Error("PARSE"); }
         if(!d.ok){ msg.textContent=d.error||"로그인하지 못했어요."; pw.select(); return; }
         try{ sessionStorage.setItem("dh-admin-token",d.token); }catch(e){}
         pw.value=""; location.href="admin.html";
       })
-      .catch(function(){ msg.textContent="연결하지 못했어요. 잠시 후 다시 시도해 주세요."; })
+      .catch(function(e){ msg.textContent=(e&&e.message==="PARSE")?"서버 응답을 읽지 못했어요. Apps Script가 시트에 연결되고 새 버전으로 배포됐는지 확인해 주세요.":"구글 서버에 연결하지 못했어요. 배포 액세스가 '모든 사용자'인지, 접수 주소가 맞는지 확인해 주세요."; })
       .then(function(){ go.disabled=false; });
   }
   document.getElementById("adminOpen").addEventListener("click",open);
